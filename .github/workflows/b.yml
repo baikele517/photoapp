@@ -17,7 +17,8 @@ jobs:
           yes | $SDK --licenses >/dev/null 2>&1 || true
           $SDK "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
           unzip -qo photoapp.zip
-      - run: cd photoapp && gradle assembleDebug --no-daemon
+          ls -la
+      - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: apk
